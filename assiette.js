@@ -24,7 +24,7 @@ function ligne(nom = '', g = '', prix = '') {
   L.appendChild(d);
 }
 
-let resume = {}, plat = 'Kebab';
+let resume = {}, plat = 'Kebab', manuel = false; // manuel : le coût est tapé à la main, pas calculé depuis les ingrédients
 function calc() {
   let c = 0, eco = 0;
   const detail = [], ticket = [];
@@ -53,8 +53,13 @@ function calc() {
   const autres = num($('autres').value), vente = num($('vente').value), ht = vente / 1.1;
   if (autres) ticket.push('<div class="t-ligne"><span>Le reste (viande, pain…)</span><span>' + eur(autres) + '</span></div>');
   c += autres;
+  if (!manuel) $('cout-direct').value = c.toFixed(2).replace('.', ',');
+  else { c = num($('cout-direct').value); eco = 0; ticket.length = 0; ticket.push('<div class="t-ligne"><span>Coût des ingrédients</span><span>' + eur(c) + '</span></div>'); }
   const jours = Math.max(1, Math.round(num($('jour-n').value)));
   const mois = Math.round(eco * jours * 30), ratio = ht ? Math.round(c / ht * 100) : 0;
+  const mm = Math.round((ht - c) * jours * 30);
+  $('grand').className = 'grand ' + (!ht ? '' : ratio < 20 ? 'bas' : ratio <= 35 ? 'ok' : 'haut');
+  $('grand').innerHTML = ht ? '<small>💰 Votre marge</small><b>' + eur(ht - c) + ' par assiette</b><span>soit environ ' + mm.toLocaleString('fr-FR') + ' € par mois</span>' : '';
   $('t-plat').textContent = plat;
   $('t-lignes').innerHTML = ticket.join('') || '<div class="t-ligne dim"><span>Ajoutez vos ingrédients</span></div>';
   $('cout').textContent = eur(c);
@@ -76,6 +81,7 @@ function calc() {
 function charger(k) {
   const e = C.exemples[k];
   plat = k === 'vide' ? 'Mon assiette' : e.nom;
+  manuel = false;
   L.innerHTML = '';
   e.lignes.forEach(l => ligne(...l));
   $('autres').value = e.autres; $('vente').value = e.vente;
@@ -83,9 +89,9 @@ function charger(k) {
   calc();
 }
 document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => charger(b.dataset.ex));
-// Curseur 1–100 et case chiffre liés (la case accepte plus de 100)
-$('jour').addEventListener('input', () => { $('jour-n').value = $('jour').value; });
-$('jour-n').addEventListener('input', () => { $('jour').value = Math.min(100, num($('jour-n').value)); });
+$('cout-direct').addEventListener('input', () => { manuel = true; });
+L.addEventListener('input', () => { manuel = false; });
+$('autres').addEventListener('input', () => { manuel = false; });
 $('plus').onclick = () => { ligne(); calc(); L.lastChild.querySelector('.nom').focus(); };
 document.addEventListener('input', calc);
 // Formulaire Tally intégré sous le ticket : le calcul passe en champs cachés dans l'adresse.
@@ -105,7 +111,7 @@ addEventListener('message', e => {
   if (e.data.includes('"Tally.FormSubmitted"')) envoye = true;
 });
 // Boutons du menu et de la barre mobile : descendent jusqu'au formulaire
-document.querySelectorAll('[data-offre]').forEach(b => b.addEventListener('click', e => {
-  e.preventDefault(); $('offre-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}));
+function voirOffre() { $('offre-form').hidden = false; $('voir-offre').hidden = true; $('offre-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+$('voir-offre').onclick = voirOffre;
+document.querySelectorAll('[data-offre]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); voirOffre(); }));
 charger('kebab');

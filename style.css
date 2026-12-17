@@ -135,3 +135,38 @@ input::placeholder{color:#94a3b8}
 .croise h2{margin:0 0 6px;font-size:22px}.croise p{margin:0;color:#475569;max-width:640px}
 .btn-croise{display:inline-block;background:#2563eb;color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;padding:12px 20px;border-radius:10px;white-space:nowrap}
 .btn-croise:hover{background:#1d4ed8}
+
+/* refonte : 3 champs, résultat en grand */
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trois .etape{margin-top:0}
+.trois input{font-size:20px;font-weight:600}
+.carte>.aide{display:block;margin:12px 0 0;color:var(--doux)}
+.choix button{font-size:15px}
+.detail{margin-top:22px;border:1px dashed #bfdbfe;border-radius:12px;padding:14px 16px;background:#f8fbff}
+.detail summary{cursor:pointer;font-weight:600;color:var(--bleu-fonce)}
+.detail summary small{display:block;font-weight:400;color:var(--doux);margin-top:2px}
+.detail[open] summary{margin-bottom:14px}
+.reste{display:block;margin-top:18px}
+.grand{border-radius:14px;padding:20px 22px;margin-bottom:14px;background:var(--bleu-pale);color:var(--bleu-fonce)}
+.grand:empty{display:none}
+.grand small{display:block;font-size:13px;opacity:.85}
+.grand b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
+.grand span{font-size:15px}
+.grand.ok{background:#ecfdf5;color:#065f46}.grand.haut{background:#fef2f2;color:#991b1b}.grand.bas{background:#fffbeb;color:#92400e}
+.pleine{display:block;width:100%;margin-top:16px;border:0;cursor:pointer;text-align:center;font-family:Inter,sans-serif}
+@media(max-width:700px){.trois{grid-template-columns:1fr 1fr}.trois label:first-child{grid-column:1/-1}}
+.detail summary{display:block;position:relative;padding-right:24px}.detail summary::after{right:0}
+
+/* convivial : pastilles colorées et émojis */
+.atouts{gap:10px 14px}
+.atouts li{background:#fff;border:1px solid var(--bord);border-radius:999px;padding:8px 16px;color:var(--texte);font-weight:500}
+.atouts li::before{content:none}
+.etapes3 span{width:52px;height:52px;border-radius:14px;font-size:26px}
+.etapes3 .e1 span{background:#fef3c7}.etapes3 .e2 span{background:#dbeafe}.etapes3 .e3 span{background:#d1fae5}
+.etapes3 .e1{border-color:#fde68a}.etapes3 .e2{border-color:#bfdbfe}.etapes3 .e3{border-color:#a7f3d0}
+.etapes3>div:hover{transform:translateY(-2px);transition:.15s}
+.carte{border-radius:20px}
+.choix button{border-radius:14px;padding:10px 16px}
+.trois input{border-radius:12px}
+.hero h1{text-wrap:balance}.hero .sous{text-wrap:pretty}
+.grand{border-radius:18px}
