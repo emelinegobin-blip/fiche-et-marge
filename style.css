@@ -171,3 +171,17 @@ input::placeholder{color:#94a3b8}
 .hero h1{text-wrap:balance}.hero .sous{text-wrap:pretty}
 .grand{border-radius:18px}
 .hero .base{max-width:620px;margin:18px auto 0;font-size:14px;color:var(--doux);text-wrap:pretty}
+
+/* bouton « détailler mes ingrédients » */
+.detail{padding:0;margin-top:22px;border:2px dashed #93c5fd;border-radius:16px;background:#eff6ff;transition:background .15s}
+.detail:hover{background:#dbeafe}
+.detail[open]{background:#fff;border-style:solid}
+.detail summary,.detail[open] summary{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:16px 18px;margin:0;font-weight:600;color:#1e3a8a}
+.detail summary .ico{font-size:26px;line-height:1}
+.detail summary .txt b{display:block;font-size:16px}
+.detail summary .txt small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#475569}
+.detail summary::after{content:"+";margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:22px;line-height:1}
+.detail[open] summary::after{content:"–"}
+.detail>*:not(summary){margin-left:18px;margin-right:18px}
+.detail>.reste{margin-bottom:18px}
+.detail .ajout{width:calc(100% - 36px);box-sizing:border-box}
