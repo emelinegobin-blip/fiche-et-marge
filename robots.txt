@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tech-yumbei.github.io/fiche-et-marge/sitemap.xml
+Sitemap: https://emelinegobin-blip.github.io/fiche-et-marge/sitemap.xml
